@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Computer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="desktop">
+        <!-- Main Window -->
+        <div class="window" id="mainWindow">
+            <!-- Title Bar -->
+            <div class="title-bar">
+                <div class="title-bar-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16">
+                        <rect x="1" y="5" width="14" height="8" fill="#c0c0c0" stroke="#000"/>
+                        <rect x="2" y="6" width="12" height="5" fill="#008080"/>
+                        <rect x="6" y="13" width="4" height="2" fill="#808080"/>
+                    </svg>
+                </div>
+                <div class="title-bar-text" id="windowTitle">My Computer</div>
+                <div class="title-bar-controls">
+                    <button class="minimize" aria-label="Minimize"></button>
+                    <button class="maximize" aria-label="Maximize"></button>
+                    <button class="close" aria-label="Close"></button>
+                </div>
+            </div>
+
+            <!-- Menu Bar -->
+            <div class="menu-bar">
+                <div class="menu-item"><u>F</u>ile</div>
+                <div class="menu-item"><u>E</u>dit</div>
+                <div class="menu-item"><u>V</u>iew</div>
+                <div class="menu-item"><u>H</u>elp</div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="window-body" id="photoCanvas">
+                <canvas id="mainCanvas"></canvas>
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <div class="drop-icon">
+                            <svg width="64" height="64" viewBox="0 0 64 64">
+                                <path d="M8 12 L28 12 L32 18 L56 18 L56 52 L8 52 Z" fill="#ffd700" stroke="#000" stroke-width="2"/>
+                                <rect x="10" y="20" width="44" height="30" fill="#ffed4e"/>
+                                <path d="M20 35 L32 23 L44 35 M32 23 L32 48" stroke="#808080" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <p>Drag & Drop Image Here</p>
+                        <p class="or-text">or</p>
+                        <label class="upload-btn">
+                            Browse Files
+                            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-bar-field" id="statusText">1 object(s)</div>
+                <div class="status-bar-field status-size" id="imageSize"></div>
+            </div>
+        </div>
+
+        <!-- Editor Panel -->
+        <div class="window editor-panel" id="editorPanel" style="display: none;">
+            <div class="title-bar">
+                <div class="title-bar-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16">
+                        <circle cx="8" cy="8" r="6" fill="#ff69b4" stroke="#000"/>
+                        <rect x="3" y="14" width="2" height="2" fill="#8b4513"/>
+                        <path d="M3 3 L8 8" stroke="#000" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="title-bar-text">Image Editor</div>
+                <div class="title-bar-controls">
+                    <button class="minimize" aria-label="Minimize"></button>
+                    <button class="close" onclick="closeEditor()" aria-label="Close"></button>
+                </div>
+            </div>
+
+            <div class="menu-bar">
+                <!-- Title Section -->
+                <div class="control-section">
+                    <div class="section-header">▣ Window Title</div>
+                    <div class="control-group">
+
+            <div class="editor-body">
+                <!-- Window Color Theme -->
+                <div class="control-section">
+                    <div class="section-header">▦ Window Theme</div>
+                    <div class="control-group">
+                        <label>Theme:</label>
+                        <select id="windowTheme" class="select-input">
+                            <option value="blue">Classic Blue</option>
+                            <option value="olive">Olive Green</option>
+                            <option value="silver">Silver</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <div class="control-group" id="customColorGroup" style="display: none;">
+                        <label>Color:</label>
+                        <input type="color" id="customColor" value="#0054E3">
+                    </div>
+                </div>
+
+                <!-- Title Section -->
+                <div class="control-section">
+                    <div class="section-header">🪟 Window Title</div>
+                    <div class="control-group">
+                        <input type="text" id="titleInput" class="text-input" placeholder="Enter window title...">
+                        <button class="apply-btn" onclick="changeTitle()">Apply</button>
+                    </div>
+                </div>
+
+                <!-- Pixelation Style -->
+                <div class="control-section">
+                    <div class="section-header">◈ Pixel Art Style</div>
+                    <div class="control-group">
+                        <label>Pixel Size:</label>
+                        <input type="range" id="pixelSlider" min="2" max="20" value="4" step="1">
+                        <span class="value-display" id="pixelValue">4</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Dithering:</label>
+                        <select id="ditherStyle" class="select-input">
+                            <option value="none">None</option>
+                            <option value="bayer">Bayer Matrix</option>
+                            <option value="floyd">Floyd-Steinberg</option>
+                            <option value="atkinson">Atkinson</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Colors & Contrast -->
+                <div class="control-section">
+                    <div class="section-header">▦ Colors & Contrast</div>
+                    <div class="control-group">
+                        <label>Color Palette:</label>
+                        <input type="range" id="colorDepth" min="2" max="256" value="16" step="2">
+                        <span class="value-display" id="colorValue">16</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Brightness:</label>
+                        <input type="range" id="brightness" min="-100" max="100" value="0">
+                        <span class="value-display" id="brightnessValue">0</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Contrast:</label>
+                        <input type="range" id="contrast" min="-100" max="100" value="0">
+                        <span class="value-display" id="contrastValue">0</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Saturation:</label>
+                        <input type="range" id="saturation" min="-100" max="100" value="0">
+                        <span class="value-display" id="saturationValue">0</span>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="control-section">
+                    <div class="section-header">★ Filters</div>
+                    <div class="control-group">
+                        <label>Effect:</label>
+                        <select id="filterStyle" class="select-input">
+                            <option value="none">None</option>
+                            <option value="grayscale">Grayscale</option>
+                            <option value="sepia">Sepia</option>
+                            <option value="gameboy">Game Boy</option>
+                            <option value="crt">CRT Monitor</option>
+                            <option value="vhs">VHS Tape</option>
+                            <option value="commodore64">Commodore 64</option>
+                            <option value="nes">NES/Famicom</option>
+                            <option value="amber">Amber Terminal</option>
+                            <option value="green">Green Monitor</option>
+                            <option value="blueprint">Blueprint</option>
+                            <option value="polaroid">Polaroid</option>
+                            <option value="thermal">Thermal Camera</option>
+                            <option value="xray">X-Ray</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Noise:</label>
+                        <input type="range" id="noise" min="0" max="100" value="0">
+                        <span class="value-display" id="noiseValue">0</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Blur:</label>
+                        <input type="range" id="blur" min="0" max="10" value="0">
+                        <span class="value-display" id="blurValue">0</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Sharpen:</label>
+                        <input type="range" id="sharpen" min="0" max="100" value="0">
+                        <span class="value-display" id="sharpenValue">0</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Scanlines:</label>
+                        <input type="range" id="scanlines" min="0" max="10" value="0">
+                        <span class="value-display" id="scanlinesValue">0</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Vignette:</label>
+                        <input type="range" id="vignette" min="0" max="100" value="0">
+                        <span class="value-display" id="vignetteValue">0</span>
+                    </div>
+                    <div class="control-group">
+                        <label>Color Shift:</label>
+                        <input type="range" id="colorShift" min="0" max="100" value="0">
+                        <span class="value-display" id="colorShiftValue">0</span>
+                    </div>
+                </div>
+
+                <!-- Advanced Effects -->
+                <div class="control-section">
+                    <div class="section-header">◆ Advanced Effects</div>
+                    <div class="control-group">
+                        <label>Edge Detect:</label>
+                        <input type="checkbox" id="edgeDetect">
+                    </div>
+                    <div class="control-group">
+                        <label>Emboss:</label>
+                        <input type="checkbox" id="emboss">
+                    </div>
+                    <div class="control-group">
+                        <label>Invert:</label>
+                        <input type="checkbox" id="invert">
+                    </div>
+                    <div class="control-group">
+                        <label>Posterize:</label>
+                        <input type="checkbox" id="posterize">
+                    </div>
+                    <div class="control-group">
+                        <label>Halftone:</label>
+                        <input type="checkbox" id="halftone">
+                    </div>
+                    <div class="control-group">
+                        <label>ASCII Art:</label>
+                        <input type="checkbox" id="ascii">
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="control-section">
+                    <button class="action-btn reset-btn" onclick="resetImage()">↻ Reset</button>
+                    <button class="action-btn save-btn" onclick="saveImage()">⊞ Save as PNG</button>
+                    <button class="action-btn save-btn" onclick="saveAsWindow()">⊞ Save Window Screenshot</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

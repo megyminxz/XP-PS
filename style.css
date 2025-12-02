@@ -1,0 +1,800 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+    background: #3A6EA5;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 0;
+}
+
+.desktop {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    gap: 20px;
+    padding: 40px 20px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Windows XP Window */
+.window {
+    background: #ECE9D8;
+    border: 1px solid;
+    border-color: #0054E3 #0054E3 #003C74 #003C74;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+#mainWindow {
+    width: 700px;
+    height: 600px;
+    resize: both;
+    overflow: auto;
+    z-index: 1;
+}
+
+.editor-panel {
+    width: 320px;
+    height: 600px;
+    overflow: auto;
+    z-index: 1;
+}
+
+.window.active {
+    z-index: 1000;
+}
+
+/* Title Bar */
+.title-bar {
+    background: linear-gradient(to right, #0054E3 0%, #1E90FF 8%, #1E90FF 40%, #0054E3 88%, #003C74 100%);
+    padding: 2px 4px 2px 2px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: move;
+    user-select: none;
+    height: 24px;
+}
+
+.title-bar-icon {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-left: 2px;
+}
+
+.title-bar-text {
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    flex: 1;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.title-bar-controls button {
+    width: 21px;
+    height: 21px;
+    border: 1px solid;
+    border-color: #FFFFFF #000000 #000000 #FFFFFF;
+    background: #ECE9D8;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    font-size: 8px;
+}
+
+.title-bar-controls button:hover {
+    background: #F0EDE4;
+}
+
+.title-bar-controls button:active {
+    border-color: #000000 #FFFFFF #FFFFFF #000000;
+}
+
+.minimize::before {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+    height: 2px;
+    background: #000;
+}
+
+.maximize::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 2px solid #000;
+    border-bottom-width: 3px;
+}
+
+.close::before {
+    content: '×';
+    color: #000;
+    font-weight: bold;
+    font-size: 16px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+}
+
+/* Menu Bar */
+.menu-bar {
+    background: #ECE9D8;
+    display: flex;
+    padding: 2px;
+    border-bottom: 1px solid #FFFFFF;
+    box-shadow: 0 1px 0 #808080;
+}
+
+.menu-item {
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    background: #316AC5;
+    color: white;
+}
+
+.menu-item u {
+    text-decoration: underline;
+}
+
+/* Window Body */
+.window-body {
+    flex: 1;
+    background: white;
+    position: relative;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#mainCanvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    cursor: move;
+    position: relative;
+}
+
+#mainCanvas.resizable {
+    cursor: nwse-resize;
+}
+
+/* Drop Zone */
+.drop-zone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.drop-zone.active {
+    background: rgba(49, 106, 197, 0.1);
+    border: 3px dashed #316AC5;
+}
+
+.drop-zone-content {
+    text-align: center;
+    color: #666;
+}
+
+.drop-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+}
+
+.drop-zone-content p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.or-text {
+    color: #999;
+    font-size: 12px;
+}
+
+.upload-btn {
+    display: inline-block;
+    padding: 6px 16px;
+    background: #ECE9D8;
+    border: 1px solid;
+    border-color: #FFFFFF #808080 #808080 #FFFFFF;
+    cursor: pointer;
+    font-size: 11px;
+    margin-top: 8px;
+    pointer-events: all;
+}
+
+.upload-btn:hover {
+    background: #F0EDE4;
+}
+
+.upload-btn:active {
+    border-color: #808080 #FFFFFF #FFFFFF #808080;
+}
+
+/* Status Bar */
+.status-bar {
+    background: #ECE9D8;
+    padding: 2px 2px;
+    display: flex;
+    gap: 1px;
+    border-top: 1px solid #FFFFFF;
+    font-size: 11px;
+}
+
+.status-bar-field {
+    padding: 2px 4px;
+    border: 1px solid;
+    border-color: #808080 #FFFFFF #FFFFFF #808080;
+    flex: 1;
+}
+
+.status-size {
+    flex: 0 0 auto;
+    min-width: 80px;
+}
+
+/* Editor Panel */
+.editor-body {
+    background: #ECE9D8;
+    padding: 8px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.control-section {
+    background: white;
+    border: 1px solid;
+    border-color: #808080 #FFFFFF #FFFFFF #808080;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+.section-header {
+    font-weight: bold;
+    font-size: 11px;
+    color: #003C74;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #DFDFDF;
+}
+
+.control-group {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.control-group:last-child {
+    margin-bottom: 0;
+}
+
+.control-group label {
+    font-size: 11px;
+    min-width: 80px;
+}
+
+.text-input {
+    flex: 1;
+    padding: 2px 4px;
+    border: 1px solid;
+    border-color: #808080 #FFFFFF #FFFFFF #808080;
+    font-size: 11px;
+    font-family: 'Tahoma', sans-serif;
+}
+
+.select-input {
+    flex: 1;
+    padding: 2px 4px;
+    border: 1px solid;
+    border-color: #808080 #FFFFFF #FFFFFF #808080;
+    font-size: 11px;
+    font-family: 'Tahoma', sans-serif;
+    background: white;
+}
+
+input[type="range"] {
+    flex: 1;
+    height: 20px;
+}
+
+.value-display {
+    font-weight: bold;
+    color: #003C74;
+    min-width: 30px;
+    text-align: right;
+    font-size: 11px;
+}
+
+.apply-btn {
+    padding: 3px 12px;
+    background: #ECE9D8;
+    border: 1px solid;
+    border-color: #FFFFFF #808080 #808080 #FFFFFF;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'Tahoma', sans-serif;
+}
+
+.apply-btn:hover {
+    background: #F0EDE4;
+}
+
+.apply-btn:active {
+    border-color: #808080 #FFFFFF #FFFFFF #808080;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 6px 12px;
+    margin-bottom: 6px;
+    background: #ECE9D8;
+    border: 1px solid;
+    border-color: #FFFFFF #808080 #808080 #FFFFFF;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'Tahoma', sans-serif;
+    font-weight: bold;
+}
+
+.action-btn:last-child {
+    margin-bottom: 0;
+}
+
+.action-btn:hover {
+    background: #F0EDE4;
+}
+
+.action-btn:active {
+    border-color: #808080 #FFFFFF #FFFFFF #808080;
+}
+
+.reset-btn {
+    color: #CC0000;
+}
+
+.save-btn {
+    color: #006600;
+    margin-bottom: 4px;
+}
+
+.save-btn:last-of-type {
+    margin-bottom: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ECE9D8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D4D0C8;
+    border: 1px solid;
+    border-color: #FFFFFF #808080 #808080 #FFFFFF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #E0DCD0;
+}
+
+::-webkit-scrollbar-button {
+    background: #ECE9D8;
+    border: 1px solid;
+    border-color: #FFFFFF #808080 #808080 #FFFFFF;
+    height: 16px;
+    width: 16px;
+}
+
+::-webkit-scrollbar-button:vertical:decrement {
+    background: #ECE9D8 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M5 3 L8 7 L2 7 Z" fill="%23000"/></svg>') center no-repeat;
+}
+
+::-webkit-scrollbar-button:vertical:increment {
+    background: #ECE9D8 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M5 7 L8 3 L2 3 Z" fill="%23000"/></svg>') center no-repeat;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .desktop {
+        flex-direction: column;
+        overflow-y: auto;
+        padding: 20px;
+    }
+    
+    #mainWindow {
+        width: 100%;
+        max-width: 700px;
+    }
+    
+    .editor-panel {
+        width: 100%;
+        max-width: 700px;
+    }
+}
+
+.desktop {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Windows XP Window */
+.window {
+    background: #ECE9D8;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1),
+                0 8px 32px rgba(0, 0, 0, 0.3);
+    min-width: 600px;
+    max-width: 90vw;
+    width: 900px;
+    height: 700px;
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    overflow: auto;
+    position: relative;
+}
+
+/* Title Bar */
+.title-bar {
+    background: linear-gradient(to bottom, #0997FF 0%, #0053EE 100%);
+    padding: 3px 5px 3px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px 8px 0 0;
+    cursor: move;
+    user-select: none;
+}
+
+.title-bar-text {
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.title-bar-controls {
+    display: flex;
+    gap: 2px;
+}
+
+.title-bar-controls button {
+    width: 21px;
+    height: 21px;
+    border: none;
+    background: #ECE9D8;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.8),
+                inset -1px -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.title-bar-controls button:hover {
+    background: #E5DCC4;
+}
+
+.title-bar-controls button:active {
+    box-shadow: inset -1px -1px 0 rgba(255, 255, 255, 0.8),
+                inset 1px 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.minimize::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 4px;
+    right: 4px;
+    height: 2px;
+    background: #000;
+}
+
+.maximize::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 2px solid #000;
+}
+
+.close {
+    background: linear-gradient(to bottom, #FF6B6B 0%, #EE4B4B 100%) !important;
+}
+
+.close::before {
+    content: '✕';
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Menu Bar */
+.menu-bar {
+    background: #ECE9D8;
+    display: flex;
+    padding: 2px 4px;
+    border-bottom: 1px solid #919B9C;
+}
+
+.menu-item {
+    padding: 4px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.menu-item:hover {
+    background: #D8D5C8;
+}
+
+/* Toolbar */
+.toolbar {
+    background: #ECE9D8;
+    padding: 8px;
+    border-bottom: 1px solid #919B9C;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.title-input {
+    padding: 4px 6px;
+    border: 1px solid #7F9DB9;
+    font-size: 11px;
+    font-family: 'Tahoma', sans-serif;
+    min-width: 180px;
+}
+
+.btn {
+    padding: 4px 12px;
+    background: linear-gradient(to bottom, #ECE9D8 0%, #D8D5C8 100%);
+    border: 1px solid #003C74;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'Tahoma', sans-serif;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.btn:hover {
+    background: linear-gradient(to bottom, #F5F4F0 0%, #E5E2D8 100%);
+}
+
+.btn:active {
+    background: linear-gradient(to bottom, #D8D5C8 0%, #ECE9D8 100%);
+    box-shadow: inset -1px -1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.file-upload-btn {
+    display: inline-block;
+}
+
+.pixelation-control {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    margin-left: auto;
+}
+
+#pixelSlider {
+    width: 80px;
+}
+
+#pixelValue {
+    font-weight: bold;
+    color: #003C74;
+}
+
+/* Window Body */
+.window-body {
+    flex: 1;
+    background: white;
+    padding: 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.welcome-message {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.welcome-message p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+/* Photo Gallery */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    padding: 8px;
+}
+
+.photo-card {
+    background: #F0F0F0;
+    border: 2px solid #DFDFDF;
+    border-radius: 4px;
+    padding: 8px;
+    position: relative;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.photo-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.photo-card canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #999;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.photo-card .photo-name {
+    margin-top: 8px;
+    font-size: 11px;
+    text-align: center;
+    color: #333;
+    word-break: break-word;
+}
+
+.photo-card .delete-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    background: #FF4444;
+    color: white;
+    border: 1px solid #CC0000;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.photo-card:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    background: #FF0000;
+}
+
+/* Status Bar */
+.status-bar {
+    background: #ECE9D8;
+    padding: 2px 4px;
+    display: flex;
+    gap: 4px;
+    border-top: 1px solid #FFFFFF;
+    font-size: 11px;
+}
+
+.status-bar-field {
+    padding: 2px 4px;
+    border: 1px solid #808080;
+    border-right-color: #FFFFFF;
+    border-bottom-color: #FFFFFF;
+    flex: 1;
+}
+
+.status-bar-field:last-child {
+    flex: 0 0 auto;
+    min-width: 100px;
+}
+
+/* Scrollbar styling for Windows XP look */
+::-webkit-scrollbar {
+    width: 16px;
+    height: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ECE9D8;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #C1D2EE 0%, #6D95D3 50%, #C1D2EE 100%);
+    border: 1px solid #003C74;
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #D0E0FF 0%, #7DA5E3 50%, #D0E0FF 100%);
+}
+
+::-webkit-scrollbar-button {
+    background: #ECE9D8;
+    border: 1px solid #003C74;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .window {
+        min-width: 95vw;
+        width: 95vw;
+        height: 90vh;
+        resize: none;
+    }
+    
+    .photo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+    
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .pixelation-control {
+        margin-left: 0;
+    }
+}
